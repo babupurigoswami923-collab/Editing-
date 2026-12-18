@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>ClipForge — AI Video Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> ClipForge</a>
+    <div class="top-actions">
+      <span class="status"><i></i> Browser editor</span>
+      <button class="btn btn-primary" id="exportBtn">Export video</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active">▣ <span>Editor</span></button>
+      <button class="nav" id="projectsNav">▤ <span>My projects</span></button>
+      <div class="side-label tools-label">TOOLS</div>
+      <button class="nav" data-tab="captions">▤ <span>Captions</span></button>
+      <button class="nav" data-tab="style">✧ <span>Styles</span></button>
+      <button class="nav" data-tab="audio">♫ <span>Audio</span></button>
+      <div class="sidebar-note">
+        <div class="spark">✦</div>
+        <strong>Make every second count.</strong>
+        <p>A lightweight video studio that runs in your browser.</p>
+      </div>
+      <div class="side-footer">CLIPFORGE STUDIO · 1.0</div>
+    </aside>
+
+    <section class="editor-area">
+      <div class="page-heading">
+        <div><p class="eyebrow">VIDEO WORKSPACE</p><h1>Video editor</h1><p class="sub">Create short-form videos with captions that stand out.</p></div>
+        <label class="btn btn-secondary upload-label">＋ Upload video<input id="videoInput" type="file" accept="video/*" hidden></label>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="preview-card">
+          <div class="card-head"><div><strong>Preview</strong><span class="muted"> · 9:16 canvas</span></div><span class="live-pill">LIVE</span></div>
+          <div class="stage-wrap">
+            <div class="stage" id="stage">
+              <video id="video" playsinline></video>
+              <div class="empty-state" id="emptyState"><div class="upload-icon">↑</div><strong>Drop a video here</strong><span>or use Upload video above</span></div>
+              <div class="caption-layer" id="captionLayer">YOUR CAPTION HERE</div>
+            </div>
+          </div>
+          <div class="transport">
+            <button class="round-btn" id="playBtn" aria-label="Play">▶</button>
+            <span class="time" id="timeDisplay">00:00 / 00:00</span>
+            <input type="range" id="seek" min="0" max="1000" value="0">
+            <button class="small-icon" id="muteBtn" title="Mute">♫</button>
+          </div>
+          <div class="preview-hint">Tip: upload a vertical video for the best Shorts and Reels preview.</div>
+        </section>
+
+        <section class="settings-card">
+          <div class="tabs">
+            <button class="tab active" data-panel="captions">Captions</button>
+            <button class="tab" data-panel="style">Style</button>
+            <button class="tab" data-panel="audio">Audio</button>
+          </div>
+
+          <div class="panel active" id="panel-captions">
+            <div class="panel-title"><h2>Caption text</h2><span class="tag">EDIT</span></div>
+            <label class="field-label" for="captionText">Your text</label>
+            <textarea id="captionText" rows="4" placeholder="Type your caption here...">YOUR CAPTION HERE</textarea>
+            <div class="field-row">
+              <button class="btn btn-secondary full" id="addCaption">＋ Add caption</button>
+              <button class="btn btn-ghost full" id="clearCaption">Clear</button>
+            </div>
+            <div class="divider"></div>
+            <h3>Caption segments</h3>
+            <p class="muted tiny">Add short lines and select one to edit.</p>
+            <div id="captionList" class="caption-list"></div>
+            <div class="divider"></div>
+            <h3>Speech-to-text</h3>
+            <p class="muted tiny">Browser microphone dictation (not automatic transcription of the uploaded video's audio).</p>
+            <button class="btn btn-secondary full" id="micBtn">🎙 Start microphone dictation</button>
+            <p id="speechStatus" class="tiny muted status-line">Requires microphone permission and a supported browser.</p>
+          </div>
+
+          <div class="panel" id="panel-style">
+            <div class="panel-title"><h2>Caption appearance</h2><span class="tag">STYLE</span></div>
+            <label class="field-label" for="fontSize">Font size <output id="fontSizeOut">30px</output></label>
+            <input class="range" type="range" id="fontSize" min="16" max="58" value="30">
+            <label class="field-label" for="fontColor">Text color</label>
+            <input class="color-input" type="color" id="fontColor" value="#ffffff">
+            <label class="field-label" for="captionPosition">Position</label>
+            <select id="captionPosition">
+              <option value="bottom">Bottom</option><option value="middle">Middle</option><option value="top">Top</option>
+            </select>
+            <label class="field-label" for="captionStyle">Preset</label>
+            <select id="captionStyle">
+              <option value="classic">Classic bold</option><option value="outline">Black outline</option>
+              <option value="neon">Neon glow</option><option value="highlight">Highlight box</option>
+              <option value="gradient">Creator pop</option>
+            </select>
+            <div class="preset-grid">
+              <button class="preset preset-classic" data-preset="classic">CLASSIC</button>
+              <button class="preset preset-neon" data-preset="neon">NEON</button>
+              <button class="preset preset-highlight" data-preset="highlight">POP</button>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-audio">
+            <div class="panel-title"><h2>Audio controls</h2><span class="tag">SOUND</span></div>
+            <label class="field-label" for="volume">Video volume <output id="volumeOut">100%</output></label>
+            <input class="range" type="range" id="volume" min="0" max="100" value="100">
+            <p class="muted tiny">Audio is kept from the uploaded video during preview. Export support depends on your browser.</p>
+            <button class="btn btn-secondary full" id="toggleMute">Toggle mute</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="timeline-card">
+        <div class="timeline-head"><div><strong>Timeline</strong><span class="muted"> · Main video</span></div><span class="muted tiny" id="timelineDuration">No video loaded</span></div>
+        <div class="timeline-track">
+          <div class="track-label">VIDEO</div><div class="track-content"><div class="video-clip" id="videoClip">Upload a video to begin</div></div>
+        </div>
+        <div class="timeline-track">
+          <div class="track-label">TEXT</div><div class="track-content"><div class="text-clip" id="textClip">Caption layer</div></div>
+        </div>
+      </section>
+      <footer>ClipForge is a client-side starter editor. Your selected video stays in this browser session.</footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
